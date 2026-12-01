@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBoatBySlug, getBoatSlugs } from "@/lib/boats";
 import { BASE_URL } from "@/lib/constants";
+import GalleryLightbox from "@/components/GalleryLightbox";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -198,21 +199,7 @@ export default async function EmbarcacaoPage({ params }: Props) {
                   <h2 className="font-display text-2xl font-semibold text-cream-100 mb-5">
                     Galeria
                   </h2>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                    {boat.images.slice(1).map((img, i) => (
-                      <div
-                        key={i}
-                        className="relative aspect-video rounded-xl overflow-hidden"
-                      >
-                        <Image
-                          src={img}
-                          alt={`${boat.name} foto ${i + 2}`}
-                          fill
-                          className="object-cover hover:scale-105 transition-transform duration-300"
-                        />
-                      </div>
-                    ))}
-                  </div>
+                  <GalleryLightbox images={boat.images.slice(1)} alt={boat.name} />
                 </div>
               )}
 
