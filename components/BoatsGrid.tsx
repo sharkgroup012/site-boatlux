@@ -72,10 +72,12 @@ export default function BoatsGrid({ boats }: { boats: Boat[] }) {
       {/* Boats grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((boat) => (
-          <Link
+          // Card não é mais um <Link> inteiro: assim o botão de WhatsApp pode ser
+          // um <a href> real (link dentro de link é HTML inválido). O link do
+          // nome cobre o card todo via after:inset-0, mantendo o card clicável.
+          <div
             key={boat.slug}
-            href={`/embarcacoes/${boat.slug}`}
-            className="group bg-navy-900 rounded-2xl overflow-hidden border border-navy-700 hover:border-gold-500/40 transition-all duration-300"
+            className="group relative bg-navy-900 rounded-2xl overflow-hidden border border-navy-700 hover:border-gold-500/40 transition-all duration-300"
           >
             <div className="relative h-60 overflow-hidden">
               <Image
@@ -106,7 +108,12 @@ export default function BoatsGrid({ boats }: { boats: Boat[] }) {
 
             <div className="p-6">
               <h3 className="font-display text-xl font-semibold text-cream-100 mb-1 group-hover:text-gold-400 transition-colors">
-                {boat.name}
+                <Link
+                  href={`/embarcacoes/${boat.slug}`}
+                  className="after:absolute after:inset-0 after:content-['']"
+                >
+                  {boat.name}
+                </Link>
               </h3>
               <p className="text-cream-500 text-xs mb-3">{boat.location}</p>
               <p className="text-cream-400 text-sm line-clamp-2 mb-5">{boat.description}</p>
@@ -133,28 +140,21 @@ export default function BoatsGrid({ boats }: { boats: Boat[] }) {
               </div>
 
               <div className="flex items-center justify-between pt-3 border-t border-navy-700">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    window.open(
-                      `https://wa.me/5512991198268?text=Ol%C3%A1%2C+tenho+interesse+na+${encodeURIComponent(boat.name)}`,
-                      "_blank",
-                      "noopener,noreferrer"
-                    );
-                  }}
-                  className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20b85a] text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors"
+                <a
+                  href={`https://wa.me/5512991198268?text=Ol%C3%A1%2C+tenho+interesse+na+${encodeURIComponent(boat.name)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative z-10 inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20b85a] text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors"
                 >
                   <WaIcon />
                   Tenho interesse
-                </button>
+                </a>
                 <span className="text-gold-500 text-xs font-medium group-hover:translate-x-1 transition-transform inline-block">
                   Detalhes →
                 </span>
               </div>
             </div>
-          </Link>
+          </div>
         ))}
       </div>
 
