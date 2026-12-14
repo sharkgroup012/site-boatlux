@@ -13,13 +13,13 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "BOATLUX® | Cotas Náuticas | Litoral Norte SP",
+  title: "BOATLUX® | Cotas Náuticas no Litoral Norte e Paraibuna",
   description:
     "A maior empresa de cotas náuticas do Brasil. Navegue com exclusividade em Ubatuba, Caraguatatuba, São Sebastião e Ilhabela sem os custos de ser dono.",
   keywords: "cotas náuticas, lancha, jet ski, litoral norte sp, ubatuba, boatlux",
   metadataBase: new URL(BASE_URL),
   openGraph: {
-    title: "BOATLUX® | Cotas Náuticas | Litoral Norte SP",
+    title: "BOATLUX® | Cotas Náuticas no Litoral Norte e Paraibuna",
     description:
       "A maior empresa de cotas náuticas do Brasil. Navegue com exclusividade no Litoral Norte Paulista sem os custos de ser dono.",
     url: BASE_URL,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BOATLUX® | Cotas Náuticas | Litoral Norte SP",
+    title: "BOATLUX® | Cotas Náuticas no Litoral Norte e Paraibuna",
     description:
       "A maior empresa de cotas náuticas do Brasil. Navegue com exclusividade no Litoral Norte Paulista.",
     images: [OG_DEFAULT.url],

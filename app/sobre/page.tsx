@@ -5,10 +5,10 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Sobre a BOATLUX® | A Maior Empresa de Cotas Náuticas do Brasil",
   description:
-    "Conheça a história, missão e valores da BOATLUX®. 15 anos transformando o lazer náutico no Litoral Norte Paulista.",
+    "Conheça a história, missão e valores da BOATLUX®. Mais de 14 anos transformando o lazer náutico em todo o Brasil.",
   openGraph: {
     title: "Sobre a BOATLUX®",
-    description: "Conheça a empresa que transforma o lazer náutico no Litoral Norte Paulista há mais de 15 anos.",
+    description: "Conheça a empresa que transforma o lazer náutico em todo o Brasil há mais de 14 anos.",
     url: "https://www.boatluxsp.com.br/sobre",
     type: "website",
   },
@@ -58,8 +58,8 @@ export default function SobrePage() {
             Sobre a BOATLUX®
           </h1>
           <p className="text-cream-400 text-lg max-w-2xl mx-auto">
-            15 anos transformando o sonho de navegar em realidade para milhares
-            de famílias no Litoral Norte Paulista.
+            Mais de 14 anos transformando o sonho de navegar em realidade para
+            milhares de famílias em todo o Brasil.
           </p>
         </div>
       </section>
@@ -82,10 +82,10 @@ export default function SobrePage() {
               </p>
               <p className="text-cream-400 leading-relaxed">
                 Hoje somos a maior empresa de cotas náuticas do Brasil, com mais
-                de <strong className="text-cream-200">300 embarcações</strong>,{" "}
-                <strong className="text-cream-200">2.000 cotistas</strong> e
-                presença em quatro cidades do Litoral Norte Paulista: Ubatuba,
-                Caraguatatuba, São Sebastião e Ilhabela.
+                de <strong className="text-cream-200">560 embarcações</strong>,{" "}
+                <strong className="text-cream-200">4.000 cotas gerenciadas</strong> e{" "}
+                <strong className="text-cream-200">80 unidades</strong> em todo o
+                Brasil.
               </p>
               <p className="text-cream-400 leading-relaxed">
                 Nosso sistema GNU (Grupo Nacional de Utilização) é exclusivo e

@@ -6,10 +6,10 @@ import { getFeaturedBoats } from "@/lib/boats";
 export const dynamic = "force-dynamic";
 
 const stats = [
-  { value: "300+", label: "Embarcações", sub: "Lanchas e jet skis de alto padrão" },
-  { value: "2.000+", label: "Cotistas", sub: "Voando regularmente pelo litoral" },
-  { value: "15+", label: "Anos", sub: "Liderando o mercado náutico nacional" },
-  { value: "4", label: "Cidades", sub: "Ubatuba, Caraguatatuba, São Sebastião, Ilhabela" },
+  { value: "+560", label: "Embarcações Gerenciadas" },
+  { value: "+4.000", label: "Cotas Gerenciadas" },
+  { value: "+14", label: "Anos de Experiência" },
+  { value: "+80", label: "Unidades no Brasil" },
 ];
 
 const benefits = [
@@ -107,8 +107,8 @@ export default async function HomePage() {
             <span className="text-gold-400">Navegue agora.</span>
           </h1>
           <p className="text-cream-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            A maior empresa de cotas náuticas do Brasil. Mais de 300
-            embarcações disponíveis no Litoral Norte Paulista.
+            Mais de 560 embarcações e 80 unidades em todo o Brasil. Escolha sua
+            cota e aproveite o mar sem se preocupar com nada.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
@@ -145,8 +145,7 @@ export default async function HomePage() {
                   {stat.value}
                 </p>
                 <p className="text-cream-200 text-sm font-medium mb-1">{stat.label}</p>
-                <div className="w-8 h-px bg-gold-700 mx-auto mb-2" />
-                <p className="text-cream-500 text-xs leading-relaxed">{stat.sub}</p>
+                <div className="w-8 h-px bg-gold-700 mx-auto" />
               </div>
             ))}
           </div>
@@ -184,9 +183,9 @@ export default async function HomePage() {
               </p>
               <p className="text-cream-400 leading-relaxed">
                 Somos a maior empresa de cotas náuticas do país, com mais de{" "}
-                <strong className="text-cream-200">300 embarcações</strong> e{" "}
-                <strong className="text-cream-200">2.000 cotistas</strong> no
-                Litoral Norte Paulista.
+                <strong className="text-cream-200">560 embarcações</strong> e{" "}
+                <strong className="text-cream-200">4.000 cotas gerenciadas</strong>{" "}
+                em todo o Brasil.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <a

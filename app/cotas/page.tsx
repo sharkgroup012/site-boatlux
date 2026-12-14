@@ -76,8 +76,8 @@ export default async function CotasPage() {
             Não encontrou o que procura?
           </h2>
           <p className="text-cream-400">
-            Fale com um especialista. Temos mais de 300 embarcações, com
-            certeza temos a ideal para você.
+            Fale com um especialista. Temos mais de 560 embarcações em todo o
+            Brasil, com certeza temos a ideal para você.
           </p>
           <a
             href="https://wa.me/5512991198268?text=Ol%C3%A1%2C+gostaria+de+ver+mais+op%C3%A7%C3%B5es+de+embarca%C3%A7%C3%B5es."
