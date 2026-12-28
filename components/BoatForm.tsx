@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowser } from "@/lib/supabase";
 import type { Boat } from "@/lib/supabase";
+import { avisarBuscadores } from "@/app/admin/embarcacoes/actions";
 
 type Props = {
   initialData?: Partial<Boat>;
@@ -67,6 +68,13 @@ export default function BoatForm({ initialData, boatId }: Props) {
     }));
   }
 
+  // Falha no aviso não pode atrapalhar quem está salvando no admin.
+  async function notificar() {
+    try {
+      await avisarBuscadores([initialData?.slug ?? "", form.slug ?? ""]);
+    } catch {}
+  }
+
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -127,6 +135,7 @@ export default function BoatForm({ initialData, boatId }: Props) {
       return;
     }
 
+    await notificar();
     router.push("/admin/embarcacoes");
     router.refresh();
   }
@@ -145,6 +154,7 @@ export default function BoatForm({ initialData, boatId }: Props) {
       return;
     }
 
+    await notificar();
     router.push("/admin/embarcacoes");
     router.refresh();
   }
