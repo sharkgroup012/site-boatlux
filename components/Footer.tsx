@@ -88,8 +88,8 @@ export default function Footer() {
               className="h-12 w-auto object-contain brightness-110"
             />
             <p className="text-cream-500 text-sm leading-relaxed max-w-xs">
-              A maior empresa de cotas náuticas do Brasil. Navegue com
-              inteligência e exclusividade no Litoral Norte Paulista.
+              Unidade Litoral Norte e Paraibuna da BOATLUX®, a maior empresa de
+              cotas náuticas do Brasil.
             </p>
             <div className="flex items-center gap-3 pt-2">
               {socialLinks.map((s) => (
@@ -140,6 +140,8 @@ export default function Footer() {
                   Ubatuba · Caraguatatuba
                   <br />
                   São Sebastião · Ilhabela
+                  <br />
+                  Paraibuna
                 </span>
               </p>
               <a
@@ -167,7 +169,7 @@ export default function Footer() {
       <div className="border-t border-navy-800 py-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream-500">
           <p>© {new Date().getFullYear()} BOATLUX®. Todos os direitos reservados.</p>
-          <p>Litoral Norte SP, Brasil</p>
+          <p>Litoral Norte e Paraibuna, SP</p>
         </div>
       </div>
     </footer>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LeadForm from "@/components/LeadForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contato" },
   title: "Contato | BOATLUX® | Fale com um Especialista",
   description:
     "Entre em contato com a equipe BOATLUX®. Estamos prontos para apresentar as melhores opções de cotas náuticas para você.",
@@ -29,7 +30,7 @@ const contactInfo = [
   {
     icon: <PinIcon />,
     label: "Região de atuação",
-    value: "Litoral Norte Paulista, SP",
+    value: "Litoral Norte Paulista e Paraibuna, SP",
     href: null,
   },
 ];
