@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Sobre a BOATLUX® | A Maior Empresa de Cotas Náuticas do Brasil",
+  alternates: { canonical: "/sobre" },
+  title: "Sobre a BOATLUX® Litoral Norte e Paraibuna | Cotas Náuticas",
   description:
-    "Conheça a história, missão e valores da BOATLUX®. Mais de 14 anos transformando o lazer náutico em todo o Brasil.",
+    "Conheça a unidade Litoral Norte e Paraibuna da BOATLUX®, rede com mais de 14 anos em cotas náuticas em todo o Brasil.",
   openGraph: {
     title: "Sobre a BOATLUX®",
     description: "Conheça a empresa que transforma o lazer náutico em todo o Brasil há mais de 14 anos.",
@@ -42,6 +43,7 @@ const locations = [
   { city: "Caraguatatuba", desc: "Baías tranquilas e enseadas deslumbrantes" },
   { city: "São Sebastião", desc: "Canal histórico e mar aberto" },
   { city: "Ilhabela", desc: "Arquipélago único com cachoeiras e trilhas" },
+  { city: "Paraibuna", desc: "Represa de água doce cercada de natureza" },
 ];
 
 export default function SobrePage() {
@@ -79,6 +81,12 @@ export default function SobrePage() {
                 permite a qualquer família realizar o sonho de ter uma
                 embarcação, com segurança jurídica e sem os custos absurdos da
                 propriedade individual.
+              </p>
+              <p className="text-cream-400 leading-relaxed">
+                Este é o site da{" "}
+                <strong className="text-cream-200">BOATLUX® Litoral Norte e Paraibuna</strong>,
+                a unidade da rede que atende Ubatuba, Caraguatatuba, São
+                Sebastião, Ilhabela e Paraibuna.
               </p>
               <p className="text-cream-400 leading-relaxed">
                 Hoje somos a maior empresa de cotas náuticas do Brasil, com mais
@@ -143,10 +151,10 @@ export default function SobrePage() {
               Onde você pode navegar
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-bold text-cream-100">
-              Litoral Norte Paulista
+              Litoral Norte e Paraibuna
             </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {locations.map((loc) => (
               <div
                 key={loc.city}

@@ -6,8 +6,9 @@ import BoatsGrid from "@/components/BoatsGrid";
 import { getCotasTema } from "@/lib/site-config";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cotas" },
   title: "Cotas Disponíveis | BOATLUX® | Lanchas e Jet Skis",
-  description: "Confira as cotas náuticas disponíveis na BOATLUX®. Lanchas e jet skis de alto padrão no Litoral Norte Paulista.",
+  description: "Confira as cotas náuticas disponíveis na BOATLUX®. Lanchas e jet skis de alto padrão no Litoral Norte Paulista e em Paraibuna.",
   openGraph: {
     title: "Cotas Disponíveis | BOATLUX®",
     description: "Lanchas e jet skis de alto padrão no Litoral Norte Paulista. Veja as cotas disponíveis agora.",

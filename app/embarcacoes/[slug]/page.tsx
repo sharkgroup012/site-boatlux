@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBoatBySlug, getBoatSlugs } from "@/lib/boats";
+import { getBoatBySlug, getBoatSlugs, type Boat } from "@/lib/boats";
 import { BASE_URL } from "@/lib/constants";
 import GalleryLightbox from "@/components/GalleryLightbox";
 
@@ -15,6 +15,17 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+// Resumo para buscadores: usa a descrição da embarcação ou monta um texto quando ela está vazia.
+function resumo(boat: Boat): string {
+  const texto = boat.description.replace(/\s+/g, " ").trim();
+  if (!texto) {
+    const local = boat.location ? ` em ${boat.location}` : "";
+    return `Cota náutica da ${boat.name.trim()}${local}. Propriedade compartilhada com a BOATLUX® Litoral Norte e Paraibuna.`;
+  }
+  if (texto.length <= 160) return texto;
+  return `${texto.slice(0, 157).replace(/\s+\S*$/, "")}...`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const boat = await getBoatBySlug(slug);
@@ -25,12 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? { url: boat.images[0], width: 1200, height: 630, alt: boat.name }
     : undefined;
 
+  const description = resumo(boat);
+
   return {
     title: `${boat.name} | BOATLUX® Cotas Náuticas`,
-    description: boat.description,
+    description,
+    alternates: { canonical: pageUrl },
     openGraph: {
       title: `${boat.name} | Cota Náutica`,
-      description: boat.description,
+      description,
       url: pageUrl,
       type: "website",
       images: ogImage ? [ogImage] : undefined,
@@ -38,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: `${boat.name} | BOATLUX®`,
-      description: boat.description,
+      description,
       images: ogImage ? [ogImage.url] : undefined,
     },
   };
@@ -74,19 +88,6 @@ export default async function EmbarcacaoPage({ params }: Props) {
             "image": boat.images[0] ?? undefined,
             "brand": { "@type": "Brand", "name": "BOATLUX®" },
             "url": pageUrl,
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.4",
-              "reviewCount": "19",
-              "bestRating": "5",
-              "worstRating": "1"
-            },
-            "review": {
-              "@type": "Review",
-              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-              "author": { "@type": "Person", "name": "Ivan Bedani" },
-              "reviewBody": "Excelente! Estão de parabéns! Barco muito bom, marinheiro Márcio excelente."
-            },
             ...(boat.quota_price && {
               "offers": {
                 "@type": "Offer",

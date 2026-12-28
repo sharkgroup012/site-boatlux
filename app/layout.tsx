@@ -15,13 +15,13 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "BOATLUX® | Cotas Náuticas no Litoral Norte e Paraibuna",
   description:
-    "A maior empresa de cotas náuticas do Brasil. Navegue com exclusividade em Ubatuba, Caraguatatuba, São Sebastião e Ilhabela sem os custos de ser dono.",
+    "Cotas náuticas de lanchas e jet skis em Ubatuba, Caraguatatuba, São Sebastião, Ilhabela e Paraibuna. BOATLUX® Litoral Norte e Paraibuna, unidade da maior rede do Brasil.",
   keywords: "cotas náuticas, lancha, jet ski, litoral norte sp, ubatuba, boatlux",
   metadataBase: new URL(BASE_URL),
   openGraph: {
     title: "BOATLUX® | Cotas Náuticas no Litoral Norte e Paraibuna",
     description:
-      "A maior empresa de cotas náuticas do Brasil. Navegue com exclusividade no Litoral Norte Paulista sem os custos de ser dono.",
+      "Cotas náuticas de lanchas e jet skis no Litoral Norte Paulista e em Paraibuna, sem os custos de ser dono sozinho.",
     url: BASE_URL,
     siteName: "BOATLUX®",
     type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "BOATLUX® | Cotas Náuticas no Litoral Norte e Paraibuna",
     description:
-      "A maior empresa de cotas náuticas do Brasil. Navegue com exclusividade no Litoral Norte Paulista.",
+      "Cotas náuticas de lanchas e jet skis no Litoral Norte Paulista e em Paraibuna.",
     images: [OG_DEFAULT.url],
   },
 };
@@ -62,8 +62,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
-              "name": "BOATLUX®",
-              "description": "A maior empresa de cotas náuticas do Brasil. Lanchas e jet skis em sistema de cotas no Litoral Norte Paulista — Ubatuba, Caraguatatuba, São Sebastião e Ilhabela.",
+              "name": "BOATLUX® Litoral Norte e Paraibuna",
+              "description": "Unidade da rede BOATLUX® no Litoral Norte Paulista e em Paraibuna. Cotas náuticas (propriedade compartilhada) de lanchas e jet skis em Ubatuba, Caraguatatuba, São Sebastião, Ilhabela e Paraibuna.",
+              "areaServed": ["Ubatuba", "Caraguatatuba", "São Sebastião", "Ilhabela", "Paraibuna"].map(
+                (cidade) => ({ "@type": "City", "name": `${cidade}, SP` })
+              ),
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Boatlux Cotas Náuticas",
+                "url": "https://boatlux.com.br"
+              },
               "url": "https://www.boatluxsp.com.br",
               "telephone": "+5512991198268",
               "email": "comercial@boatluxsp.com.br",
@@ -79,13 +87,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 "addressRegion": "SP",
                 "postalCode": "11606-100",
                 "addressCountry": "BR"
-              },
-              "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.4",
-                "reviewCount": "19",
-                "bestRating": "5",
-                "worstRating": "1"
               },
               "openingHoursSpecification": [
                 {
